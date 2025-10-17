@@ -37,7 +37,7 @@ class PostViewModel(): ViewModel() {
 
 
     init {
-        //cargarPosts()
+        cargarPosts()
     }
 
     fun onTitleChange(value: String) {

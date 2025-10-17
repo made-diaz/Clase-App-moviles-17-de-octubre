@@ -40,7 +40,7 @@ fun PantallaView() {
 
         OutlinedTextField(
             value = state.title,
-            onValueChange = {  },
+            onValueChange = { viewModel.onTitleChange(it) },
             label = { Text("Título") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -49,7 +49,7 @@ fun PantallaView() {
 
         OutlinedTextField(
             value = state.body,
-            onValueChange = {  },
+            onValueChange = { viewModel.onBodyChange(it) },
             label = { Text("Contenido") },
             minLines = 4,
             modifier = Modifier
@@ -58,7 +58,7 @@ fun PantallaView() {
         )
 
         Button(
-            onClick = {  },
+            onClick = { viewModel.crearPost() },
             enabled = !state.isCreating && state.title.isNotBlank() && state.body.isNotBlank(),
             modifier = Modifier.fillMaxWidth()
         ) {
